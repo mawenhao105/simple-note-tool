@@ -1,0 +1,47 @@
+import json
+
+DATA_FILE = "memos.json"
+
+# 加载笔记数据
+def load_memos():
+    try:
+        with open(DATA_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+
+# 保存笔记数据
+def save_memos(memos):
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(memos, f, ensure_ascii=False, indent=2)
+
+def main():
+    print("===== 简易笔记工具 =====")
+    print("1. 添加笔记")
+    print("2. 查看所有笔记")
+    print("3. 删除笔记【待开发】")
+    print("4. 搜索笔记【待开发】")
+    print("0. 退出程序")
+    choice = input("请输入功能序号：")
+    memos = load_memos()
+    if choice == "1":
+        title = input("输入笔记标题：")
+        content = input("输入笔记内容：")
+        new_id = len(memos) + 1
+        memos.append({"id": new_id, "title": title, "content": content})
+        save_memos(memos)
+        print("✅ 笔记添加成功！")
+    elif choice == "2":
+        if not memos:
+            print("暂无保存的笔记！")
+        else:
+            for item in memos:
+                print(f"【{item['id']}】{item['title']}：{item['content']}")
+    elif choice == "0":
+        print("程序退出")
+        return
+    else:
+        print("⚠ 当前功能尚未开发完成，请等待组员实现！")
+
+if __name__ == "__main__":
+    main()
