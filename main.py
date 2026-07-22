@@ -1,6 +1,41 @@
 import json
 
+def search_note():
+    memos = load_memos()
+    keyword = input("请输入搜索关键词：")
+    result = []
+    for item in memos:
+        # 标题、内容模糊匹配，不区分大小写
+        if keyword.lower() in item["title"].lower() or keyword.lower() in item["content"].lower():
+            result.append(item)
+    if len(result) == 0:
+        print("❌ 未匹配到相关笔记")
+        return
+    print("===== 匹配的笔记 =====")
+    for item in result:
+        print(f"ID:{item['id']} | 标题：{item['title']}")
+        print(f"内容：{item['content']}\n")
+
+
 DATA_FILE = "memos.json"
+def delete_note():
+    # 在函数内加载最新笔记
+    memos = load_memos()
+    try:
+        target_id = int(input("请输入要删除笔记ID："))
+        found = False
+        for idx, item in enumerate(memos):
+            if item["id"] == target_id:
+                memos.pop(idx)
+                found = True
+                break
+        if found:
+            save_memos(memos)
+            print("✅ 删除成功")
+        else:
+            print("❌ 未找到该ID笔记")
+    except ValueError:
+        print("❌ ID必须输入数字")
 
 # 加载笔记数据
 def load_memos():
@@ -19,10 +54,10 @@ def main():
     print("===== 简易笔记工具 =====")
     print("1. 添加笔记")
     print("2. 查看所有笔记")
-    print("3. 删除笔记【待开发】")
-    print("4. 搜索笔记【待开发】")
+    print("3. 删除笔记")
+    print("4. 搜索笔记")
     print("0. 退出程序")
-    choice = input("请输入功能序号：")
+    choice = input("请输入功能序号：").strip()
     memos = load_memos()
     if choice == "1":
         title = input("输入笔记标题：")
@@ -40,8 +75,12 @@ def main():
     elif choice == "0":
         print("程序退出")
         return
+    elif choice == "3":
+        delete_note()
+    elif choice == "4":
+        search_note()
     else:
-        print("⚠ 当前功能尚未开发完成，请等待组员实现！")
+        print("⚠️ 输入无效，请输入0~4之间的数字！")
 
 if __name__ == "__main__":
     main()
