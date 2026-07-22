@@ -1,4 +1,20 @@
 import json
+def search_note():
+    memos = load_memos()
+    keyword = input("请输入搜索关键词：")
+    result = []
+    for item in memos:
+        # 标题、内容模糊匹配，不区分大小写
+        if keyword.lower() in item["title"].lower() or keyword.lower() in item["content"].lower():
+            result.append(item)
+    if len(result) == 0:
+        print("❌ 未匹配到相关笔记")
+        return
+    print("===== 匹配的笔记 =====")
+    for item in result:
+        print(f"ID:{item['id']} | 标题：{item['title']}")
+        print(f"内容：{item['content']}\n")
+
 
 DATA_FILE = "memos.json"
 def delete_note():
@@ -61,7 +77,7 @@ def main():
     elif choice == "3":
         delete_note()
     else:
-        print("⚠ 当前功能尚未开发完成，请等待组员实现！")
+        search_note()
 
 if __name__ == "__main__":
     main()
