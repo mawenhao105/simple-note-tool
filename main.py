@@ -1,6 +1,24 @@
 import json
 
 DATA_FILE = "memos.json"
+def delete_note():
+    # 在函数内加载最新笔记
+    memos = load_memos()
+    try:
+        target_id = int(input("请输入要删除笔记ID："))
+        found = False
+        for idx, item in enumerate(memos):
+            if item["id"] == target_id:
+                memos.pop(idx)
+                found = True
+                break
+        if found:
+            save_memos(memos)
+            print("✅ 删除成功")
+        else:
+            print("❌ 未找到该ID笔记")
+    except ValueError:
+        print("❌ ID必须输入数字")
 
 # 加载笔记数据
 def load_memos():
@@ -19,8 +37,8 @@ def main():
     print("===== 简易笔记工具 =====")
     print("1. 添加笔记")
     print("2. 查看所有笔记")
-    print("3. 删除笔记【待开发】")
-    print("4. 搜索笔记【待开发】")
+    print("3. 删除笔记")
+    print("4. 搜索笔记")
     print("0. 退出程序")
     choice = input("请输入功能序号：")
     memos = load_memos()
@@ -40,6 +58,8 @@ def main():
     elif choice == "0":
         print("程序退出")
         return
+    elif choice == "3":
+        delete_note()
     else:
         print("⚠ 当前功能尚未开发完成，请等待组员实现！")
 
